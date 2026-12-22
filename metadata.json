@@ -1,6 +1,6 @@
 {
-  "name": "TasStudio",
-  "description": "Koleksi tas kanvas eksekutif minimalis anti-air dari TasStudio Jakarta dengan empat pilihan warna signature.",
+  "name": "TAS TNG",
+  "description": "Koleksi tas kanvas eksekutif minimalis anti-air dari TAS TNG Jakarta dengan empat pilihan warna signature.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
