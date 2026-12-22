@@ -2,13 +2,15 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Mail, MapPin, Send } from 'lucide-react';
 
 interface ContactPageProps {
+  activeColorName: string;
   onSubmitted: (message: string) => void;
 }
 
-export function ContactPage({ onSubmitted }: ContactPageProps) {
+export function ContactPage({ activeColorName, onSubmitted }: ContactPageProps) {
+  const defaultTopic = `Konsultasi Produk Tas ${activeColorName}`;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState('Konsultasi Produk Tas Putih & Biru');
+  const [topic, setTopic] = useState(defaultTopic);
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -17,7 +19,7 @@ export function ContactPage({ onSubmitted }: ContactPageProps) {
     setSent(true);
     setName('');
     setEmail('');
-    setTopic('Konsultasi Produk Tas Putih & Biru');
+    setTopic(defaultTopic);
     setMessage('');
     onSubmitted('Pesan Anda telah terkirim ke tim concierge TAS TNG.');
   };
@@ -80,7 +82,7 @@ export function ContactPage({ onSubmitted }: ContactPageProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Contoh: Ardi Pratama"
-                className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+                className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors studio-input"
               />
             </label>
             <label className="flex flex-col gap-gutter-xs">
@@ -91,7 +93,7 @@ export function ContactPage({ onSubmitted }: ContactPageProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@perusahaan.co.id"
-                className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+                className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors studio-input"
               />
             </label>
           </div>
@@ -101,9 +103,9 @@ export function ContactPage({ onSubmitted }: ContactPageProps) {
             <select
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+              className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors studio-input"
             >
-              <option>Konsultasi Produk Tas Putih &amp; Biru</option>
+              <option value={defaultTopic}>{defaultTopic}</option>
               <option>Pesanan Korporat / Custom Emblem</option>
               <option>Layanan Garansi &amp; Perawatan</option>
             </select>
@@ -117,7 +119,7 @@ export function ContactPage({ onSubmitted }: ContactPageProps) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tuliskan detail kebutuhan Anda..."
-              className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+              className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none transition-colors studio-input"
             />
           </label>
 

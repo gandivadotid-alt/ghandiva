@@ -382,8 +382,8 @@ export function ShowcasePage({
                       key={card.idx}
                       type="button"
                       onClick={() => setGalleryIndex(card.idx)}
-                      className={`group overflow-hidden rounded-md border bg-white text-left transition-all duration-150 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
-                        isActive ? 'border-light-primary ring-1 ring-light-primary/30' : 'border-light-outline-variant/60'
+                      className={`studio-focus-outline group overflow-hidden rounded-md border bg-white text-left transition-all duration-150 hover:shadow-md ${
+                        isActive ? 'studio-card-active' : 'border-light-outline-variant/60'
                       }`}
                     >
                       <div className="h-36 w-full overflow-hidden bg-light-surface-container-low">

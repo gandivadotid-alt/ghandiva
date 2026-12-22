@@ -225,7 +225,7 @@ export default function App() {
     } catch {
       // fall through
     }
-    showToast('TAS TNG — Koleksi Tas Putih & Biru');
+    showToast(`TAS TNG — Koleksi Tas ${variant.name}`);
   };
 
   const handleInstagram = () => {
@@ -253,7 +253,6 @@ export default function App() {
     '--studio-accent-soft': variant.theme.accentSoft,
     '--studio-deep': variant.theme.studioDeep,
     '--studio-accent': variant.theme.accentText,
-    backgroundImage: backdropA,
   } as CSSProperties;
 
   return (
@@ -262,7 +261,12 @@ export default function App() {
       style={themeVars}
       className="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden px-gutter-lg py-gutter-lg lg:px-page-margin lg:py-gutter-xl"
     >
-      {/* Secondary backdrop layer for 750ms gradient crossfade */}
+      {/* Primary & secondary fixed backdrop layers for 700ms gradient crossfade */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{ backgroundImage: backdropA }}
+      />
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-700 ease-out ${
@@ -297,6 +301,7 @@ export default function App() {
       <StudioHeader
         activeRoute={activeRoute}
         onNavigate={handleNavigate}
+        activeColorName={variant.name}
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
         wishlistActive={isWishlisted}
@@ -335,7 +340,9 @@ export default function App() {
         />
       )}
 
-      {activeRoute === 'contact' && <ContactPage onSubmitted={showToast} />}
+      {activeRoute === 'contact' && (
+        <ContactPage activeColorName={variant.name} onSubmitted={showToast} />
+      )}
 
       {/* Bottom Footer Row */}
       <StudioFooter

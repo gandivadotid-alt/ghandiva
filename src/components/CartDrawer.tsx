@@ -153,7 +153,7 @@ export function CartDrawer({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Contoh: Ardi Pratama"
-                  className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+                  className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none studio-input"
                 />
               </label>
 
@@ -165,7 +165,7 @@ export function CartDrawer({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="+62 812-3456-7890"
-                  className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+                  className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none studio-input"
                 />
               </label>
 
@@ -177,7 +177,7 @@ export function CartDrawer({
                   value={customerAddress}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   placeholder="Jl. Senopati No. 48, Kebayoran Baru, Jakarta Selatan"
-                  className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+                  className="rounded-sm border border-light-outline-variant bg-white px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface outline-none studio-input"
                 />
               </label>
 

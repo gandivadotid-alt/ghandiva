@@ -4,27 +4,28 @@ import type { AppRoute } from '../data/catalog';
 interface StudioHeaderProps {
   activeRoute: AppRoute;
   onNavigate: (route: AppRoute) => void;
+  activeColorName: string;
   cartCount: number;
   onOpenCart: () => void;
   wishlistActive: boolean;
   onToggleWishlist: () => void;
 }
 
-const NAV_ITEMS: Array<{ route: AppRoute; label: string }> = [
-  { route: 'showcase', label: 'Tas Putih & Biru' },
-  { route: 'catalog', label: 'Semua Produk' },
-  { route: 'about', label: 'Tentang Kami' },
-  { route: 'contact', label: 'Kontak' },
-];
-
 export function StudioHeader({
   activeRoute,
   onNavigate,
+  activeColorName,
   cartCount,
   onOpenCart,
   wishlistActive,
   onToggleWishlist,
 }: StudioHeaderProps) {
+  const navItems: Array<{ route: AppRoute; label: string }> = [
+    { route: 'showcase', label: `Tas ${activeColorName}` },
+    { route: 'catalog', label: 'Semua Produk' },
+    { route: 'about', label: 'Tentang Kami' },
+    { route: 'contact', label: 'Kontak' },
+  ];
   return (
     <header className="relative z-20 mx-auto grid w-full max-w-[1360px] grid-cols-2 items-center gap-gutter-md lg:grid-cols-12">
       {/* Brand Mark */}
@@ -44,7 +45,7 @@ export function StudioHeader({
         className="order-3 col-span-2 flex justify-center lg:order-2 lg:col-span-8"
       >
         <div className="studio-glass inline-flex flex-wrap items-center justify-center gap-gutter-xs rounded-full border border-white/15 p-gutter-sm shadow-lg backdrop-blur-md sm:gap-gutter-sm">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = activeRoute === item.route;
             return (
               <button

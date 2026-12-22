@@ -21,9 +21,11 @@ function stepRgb(cur: [number, number, number], targetStr: string, speed: number
 export function WaveMeshCanvas({ theme }: WaveMeshCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const themeRef = useRef<StudioTheme>(theme);
+  const redrawRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     themeRef.current = theme;
+    redrawRef.current?.();
   }, [theme]);
 
   useEffect(() => {
@@ -157,7 +159,9 @@ export function WaveMeshCanvas({ theme }: WaveMeshCanvasProps) {
     };
     window.addEventListener('resize', onResize);
 
-    if (!prefersReducedMotion) {
+    if (prefersReducedMotion) {
+      redrawRef.current = () => draw(phase);
+    } else {
       const tick = () => {
         phase += 0.014;
         draw(phase);
@@ -167,6 +171,7 @@ export function WaveMeshCanvas({ theme }: WaveMeshCanvasProps) {
     }
 
     return () => {
+      redrawRef.current = null;
       window.removeEventListener('resize', onResize);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
